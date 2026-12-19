@@ -1,0 +1,33 @@
+{
+  "name": "security-kit",
+  "version": "0.1.0-pre.1",
+  "description": "Secret scanning and SBOMs for any repo, from the command line: a scan that blocks a commit with a secret, and an SBOM with its sha256 for each release.",
+  "license": "Apache-2.0",
+  "author": "Techsilon LLC <oss@techsilon.com>",
+  "homepage": "https://github.com/techsilon-oss/security-kit#readme",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/techsilon-oss/security-kit.git"
+  },
+  "bin": {
+    "security-kit": "scripts/security-kit.mjs"
+  },
+  "files": [
+    "scripts/security-kit.mjs",
+    "scripts/lib/",
+    "templates/",
+    "docs/",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "check": "node scripts/security-kit.mjs check"
+  }
+}
