@@ -1,0 +1,39 @@
+# Example, not installed by init: attach an SBOM to each GitHub Release.
+# Copy it to .github/workflows/release-sbom.yml. Change the security-kit pin when you upgrade.
+# Steps and notes: docs/guides/howto/HOWTO-attach-an-sbom-to-a-release.md
+name: Release SBOM
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write # gh release upload adds files to the release
+
+jobs:
+  sbom:
+    name: Attach the SBOM
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.release.tag_name }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      # The SBOM describes the installed tree, so install it first.
+      - run: npm ci
+
+      - name: Write the SBOM and its sha256
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: npx -y github:techsilon-oss/security-kit#v0.1.0-pre.1 sbom --out sbom --version "${TAG#v}"
+
+      - name: Attach both files to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" sbom/*.cdx.json sbom/*.cdx.json.sha256
