@@ -1,0 +1,22 @@
+# gitleaks configuration, written by security-kit init.
+# It keeps every default gitleaks rule and adds your allow-list.
+# Format: https://github.com/gitleaks/gitleaks#configuration (gitleaks 8.25 or later)
+
+title = "gitleaks config (security-kit)"
+
+[extend]
+# Use the rules built into gitleaks.
+useDefault = true
+
+# The allow-list: values that look like secrets but are not.
+# Add an entry only for a false positive. Rotate a real secret; never allow it.
+# Give each entry a reason in a comment.
+[[allowlists]]
+description = "Known false positives"
+paths = [
+  # SBOM files list package hashes, which can look like keys.
+  '''(^|/)sbom/.*\.cdx\.json(\.sha256)?$''',
+]
+# regexes = [
+#   '''example-not-a-secret-[0-9]+''',  # test fixture values
+# ]

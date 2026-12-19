@@ -1,0 +1,15 @@
+// security-kit's own docs follow the docs-kit layout. CI runs docs-kit check.
+{
+  "docsRoot": "docs",
+  "subjects": ["guides", "reference"],
+  // The FAQ and the roadmap sit at the docs root, where the kit standard puts them.
+  "rootAllowed": ["README.md", "FAQ.md", "ROADMAP.md"],
+  "rootAllowedTools": {},
+  "docMaps": [],
+  "protected": {},
+  "immutablePrefixes": [],
+  "snapshotTopics": {},
+  "howtoStaleDays": 180,
+  "snapshotStaleDays": 30,
+  "roles": []
+}

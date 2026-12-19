@@ -1,0 +1,13 @@
+{
+  "secrets": {
+    "enabled": true,
+    "tool": "gitleaks",
+    "config": ".gitleaks.toml"
+  },
+  "sbom": {
+    "enabled": true,
+    "ecosystem": "npm",
+    "format": "cyclonedx",
+    "outDir": "sbom"
+  }
+}

@@ -1,0 +1,5 @@
+node_modules/
+*.log
+.DS_Store
+# The private-terms list never enters the repo (scripts/check-private-terms.mjs).
+.private-terms

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Pre-commit hook: block a commit that adds a secret.
+# Written for security-kit. Steps: docs/guides/howto/HOWTO-add-the-pre-commit-hook.md
+# Exit 1: a possible secret is staged. Exit 3: gitleaks is not installed (not a pass).
+exec npx --no-install security-kit secrets --staged
