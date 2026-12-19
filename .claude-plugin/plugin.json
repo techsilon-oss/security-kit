@@ -1,0 +1,21 @@
+{
+  "name": "security-kit",
+  "description": "Secret scanning and SBOMs for any repo: a scan that blocks a commit with a secret, and an SBOM with its sha256 for each release. Help: /security-help",
+  "version": "0.1.0-pre.1",
+  "author": {
+    "name": "Techsilon LLC",
+    "email": "oss@techsilon.com",
+    "url": "https://techsilon.com"
+  },
+  "homepage": "https://github.com/techsilon-oss/security-kit#readme",
+  "repository": "https://github.com/techsilon-oss/security-kit",
+  "license": "Apache-2.0",
+  "keywords": [
+    "security",
+    "secrets",
+    "gitleaks",
+    "sbom",
+    "cyclonedx",
+    "claude-code"
+  ]
+}

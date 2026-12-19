@@ -1,0 +1,20 @@
+{
+  "name": "security-kit-marketplace",
+  "description": "Marketplace for security-kit: secret scanning and SBOMs for any repo.",
+  "owner": {
+    "name": "Techsilon LLC",
+    "email": "oss@techsilon.com"
+  },
+  "plugins": [
+    {
+      "name": "security-kit",
+      "description": "Secret scanning and SBOMs for any repo: a scan that blocks a commit with a secret, and an SBOM with its sha256 for each release. Help: /security-help",
+      "version": "0.1.0-pre.1",
+      "source": "./",
+      "author": {
+        "name": "Techsilon LLC",
+        "email": "oss@techsilon.com"
+      }
+    }
+  ]
+}
